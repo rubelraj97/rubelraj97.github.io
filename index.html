@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rubel • Portfolio</title>
+  <meta name="description" content="Rubel's portfolio • Web, AI, and creative projects." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f1b32;
+      --card:#111c33;
+      --text:#e7eefc;
+      --muted:#b7c3dd;
+      --accent:#00d4ff;
+      --accent2:#a78bfa;
+      --border:rgba(255,255,255,0.10);
+      --shadow: 0 22px 50px rgba(0,0,0,0.35);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(1200px 600px at 20% 0%, rgba(0,212,255,0.18), transparent 60%),
+                  radial-gradient(900px 500px at 80% 10%, rgba(167,139,250,0.16), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    /* Layout */
+    .wrap{max-width:1100px;margin:0 auto;padding:0 1rem}
+    section{padding:5.5rem 0}
+    .section-title{
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      text-align:center;
+      margin-bottom:2.5rem;
+      color:var(--accent);
+      letter-spacing:0.3px;
+    }
+    .sub{
+      color:var(--muted);
+      text-align:center;
+      max-width:760px;
+      margin: -1.5rem auto 2.5rem;
+      font-size:1.1rem;
+    }
+
+    /* Navbar */
+    .nav{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(11,18,32,0.65);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0.85rem 0;
+      gap:1rem;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:0.75rem;
+      font-weight:800;
+      letter-spacing:0.3px;
+      text-decoration:none;
+      color:var(--text);
+      white-space:nowrap;
+    }
+    .dot{
+      width:12px;height:12px;border-radius:999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 18px rgba(0,212,255,0.35);
+    }
+    .links{
+      display:flex;
+      gap:1rem;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .links a{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      padding:0.45rem 0.65rem;
+      border-radius:10px;
+      border:1px solid transparent;
+      transition:0.25s;
+    }
+    .links a:hover{
+      color:var(--text);
+      border-color:var(--border);
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* Hero */
+    .hero{
+      padding:4.5rem 0 3.5rem;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:2rem;
+      align-items:center;
+    }
+    .kicker{
+      color:var(--muted);
+      font-weight:700;
+      letter-spacing:0.35px;
+      text-transform:uppercase;
+      font-size:0.9rem;
+      margin-bottom:0.8rem;
+    }
+    h1{
+      font-size: clamp(2.8rem, 6vw, 4.6rem);
+      line-height:1.05;
+      margin-bottom:1rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .lead{
+      color:var(--muted);
+      font-size:1.15rem;
+      max-width:58ch;
+      margin-bottom:1.6rem;
+    }
+    .cta{
+      display:flex;
+      gap:0.9rem;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .btn{
+      display:inline-block;
+      padding:0.95rem 1.25rem;
+      border-radius:999px;
+      text-decoration:none;
+      font-weight:800;
+      border:1px solid var(--border);
+      transition:0.25s;
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn-primary{
+      background: var(--accent);
+      color:#001018;
+      border-color: transparent;
+      box-shadow: 0 18px 42px rgba(0,212,255,0.22);
+    }
+    .btn-primary:hover{transform: translateY(-4px)}
+    .btn-ghost{
+      background: rgba(255,255,255,0.06);
+      color:var(--text);
+    }
+    .btn-ghost:hover{
+      background: rgba(255,255,255,0.10);
+      transform: translateY(-4px);
+    }
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:1.3rem;
+      box-shadow: var(--shadow);
+    }
+    .mini{
+      display:grid;
+      gap:0.9rem;
+    }
+    .pill{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:0.8rem;
+      padding:0.85rem 1rem;
+      border-radius:14px;
+      background: rgba(17,28,51,0.55);
+      border:1px solid var(--border);
+    }
+    .pill strong{font-size:0.98rem}
+    .pill span{color:var(--muted);font-size:0.95rem}
+
+    /* Cards / grids */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap:1.4rem;
+    }
+    .card{
+      background: rgba(17,28,51,0.72);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:1.6rem;
+      box-shadow: 0 16px 38px rgba(0,0,0,0.22);
+      transition:0.25s;
+    }
+    .card:hover{transform: translateY(-10px)}
+    .card h3{margin-bottom:0.5rem}
+    .card p{color:var(--muted)}
+    .tags{
+      margin-top:1rem;
+      display:flex;
+      gap:0.5rem;
+      flex-wrap:wrap;
+    }
+    .tag{
+      font-size:0.85rem;
+      color:var(--muted);
+      border:1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      padding:0.25rem 0.55rem;
+      border-radius:999px;
+    }
+
+    /* Projects */
+    .proj-actions{
+      margin-top:1rem;
+      display:flex;
+      gap:0.7rem;
+      flex-wrap:wrap;
+    }
+
+    /* Contact */
+    .contact-box{
+      max-width:760px;
+      margin:0 auto;
+      text-align:center;
+      background: rgba(17,28,51,0.72);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:2rem 1.5rem;
+    }
+    .contact-box .line{color:var(--muted);font-size:1.05rem;margin-top:0.6rem}
+    .copy-row{
+      margin-top:1.2rem;
+      display:flex;
+      justify-content:center;
+      gap:0.8rem;
+      flex-wrap:wrap;
+    }
+    .small{
+      font-size:0.95rem;
+      color:var(--muted);
+      margin-top:1rem;
+    }
+
+    footer{
+      border-top:1px solid var(--border);
+      padding:2.5rem 0;
+      text-align:center;
+      color:var(--muted);
+      background: rgba(0,0,0,0.18);
+    }
+
+    @media (max-width: 860px){
+      .hero-grid{grid-template-columns:1fr}
+      .links{gap:0.35rem}
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <span class="dot"></span>
+        <span>Rubel</span>
+      </a>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">Portfolio</div>
+          <h1>Hello, I'm Rubel</h1>
+          <p class="lead">
+            Web development, AI experiments, and clean design. Based in Dhaka.
+            I build simple things that work well and look sharp.
+          </p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#contact">Let’s talk</a>
+            <a class="btn btn-ghost" href="#projects">See projects</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="mini">
+            <div class="pill">
+              <strong>Focus</strong>
+              <span>Web, AI, Content</span>
+            </div>
+            <div class="pill">
+              <strong>Stack</strong>
+              <span>HTML, CSS, JS, React</span>
+            </div>
+            <div class="pill">
+              <strong>Now</strong>
+              <span>Learning every day</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <p class="sub">
+        I like building practical projects, writing clean UI, and experimenting with AI tools.
+        Also: chai, memes, and trying not to burn rice.
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <p class="sub">A quick snapshot of what I do most often.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Web Development</h3>
+          <p>HTML, CSS, JavaScript, React, Tailwind, Next.js basics.</p>
+          <div class="tags">
+            <span class="tag">UI</span><span class="tag">Responsive</span><span class="tag">Accessibility</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>AI Content</h3>
+          <p>Prompting, automation workflows, image/video scripting, content packaging.</p>
+          <div class="tags">
+            <span class="tag">Prompts</span><span class="tag">Workflow</span><span class="tag">Creativity</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Mindset</h3>
+          <p>Ship fast, iterate, keep it simple, measure results.</p>
+          <div class="tags">
+            <span class="tag">Execution</span><span class="tag">Iteration</span><span class="tag">Clarity</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <p class="sub">Replace these with your real projects and links.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Barça Content Kit</h3>
+          <p>Templates and scripts for match posters, captions, and short video narration.</p>
+          <div class="proj-actions">
+            <a class="btn btn-ghost" href="#" onclick="alert('Add your project link here'); return false;">Demo</a>
+            <a class="btn btn-ghost" href="#" onclick="alert('Add your GitHub link here'); return false;">Code</a>
+          </div>
+          <div class="tags">
+            <span class="tag">Design</span><span class="tag">Content</span><span class="tag">Automation</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>AI Poster Generator</h3>
+          <p>Prompt library for consistent “cst” style sports posters and thumbnails.</p>
+          <div class="proj-actions">
+            <a class="btn btn-ghost" href="#" onclick="alert('Add your project link here'); return false;">Demo</a>
+            <a class="btn btn-ghost" href="#" onclick="alert('Add your GitHub link here'); return false;">Code</a>
+          </div>
+          <div class="tags">
+            <span class="tag">AI</span><span class="tag">Prompts</span><span class="tag">Brand</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Simple Clinic Helper</h3>
+          <p>A lightweight tool idea for tracking medicines and patient follow-ups.</p>
+          <div class="proj-actions">
+            <a class="btn btn-ghost" href="#" onclick="alert('Add your project link here'); return false;">Demo</a>
+            <a class="btn btn-ghost" href="#" onclick="alert('Add your GitHub link here'); return false;">Code</a>
+          </div>
+          <div class="tags">
+            <span class="tag">Health</span><span class="tag">Utility</span><span class="tag">MVP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+
+      <div class="contact-box">
+        <div style="font-size:1.25rem;font-weight:800;">Let’s build something useful.</div>
+        <div class="line">Email: <span id="emailText">rubel@example.com</span></div>
+        <div class="copy-row">
+          <button class="btn btn-primary" id="copyBtn" type="button">Copy email</button>
+          <a class="btn btn-ghost" href="https://github.com/yourusername" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn btn-ghost" href="https://x.com/yourusername" target="_blank" rel="noreferrer">X</a>
+        </div>
+        <div class="small" id="copyMsg"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Made in Dhaka • 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    // Copy email button
+    const copyBtn = document.getElementById('copyBtn');
+    const emailText = document.getElementById('emailText');
+    const copyMsg = document.getElementById('copyMsg');
+
+    copyBtn.addEventListener('click', async () => {
+      const email = emailText.textContent.trim();
+      try{
+        await navigator.clipboard.writeText(email);
+        copyMsg.textContent = 'Copied. Now paste it anywhere.';
+      }catch(e){
+        // Fallback
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        copyMsg.textContent = 'Copied. Now paste it anywhere.';
+      }
+      setTimeout(()=> copyMsg.textContent = '', 2500);
+    });
+  </script>
+
+</body>
+</html>
